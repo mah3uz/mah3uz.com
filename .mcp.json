@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nibble-mah3uz-com": {
+      "type": "http",
+      "url": "https://mah3uz.com/mcp"
+    }
+  }
+}
