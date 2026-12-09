@@ -742,6 +742,38 @@ def arts(frame, window, bars):
                            f'stroke-width="4" stroke-linecap="round"/>' for s in (-30, -10, 10, 30)))
         return frame(u, ''.join(b), glow=(620, 480))
 
+    def feels_local():
+        u = 'fl'
+        b = []
+        mono = 'font-family="ui-monospace,Menlo,monospace"'
+        # a pane on a machine far away, its dev server printing a localhost address
+        b.append(window(130, 230, 700, 560, u))
+        b.append(f'<text x="250" y="269" {mono} font-size="24" fill="{MIST}" fill-opacity="0.7">atlas</text>')
+        b.append(bars(170, 330, [260, 190, 300, 150], gap=40, h=12, colors=[MIST]))
+        b.append(f'<text x="170" y="520" {mono} font-size="30" fill="{MIST}">ready at</text>'
+                 f'<text x="330" y="520" {mono} font-size="30" font-weight="700" fill="{MINT}">localhost:3000</text>'
+                 f'<path d="M330 532H596" stroke="{MINT}" stroke-width="3"/>')
+        b.append(f'<path d="M560 540l0 54 14-14 12 26 12-6-12-26 20 0Z" fill="{FOAM}" stroke="{ABYSS}" stroke-width="3" stroke-linejoin="round"/>')
+        b.append(bars(170, 640, [220, 120], gap=40, h=12, colors=[MIST]))
+        # a file dropped onto the pane
+        b.append(f'<path d="M640 120H716L756 160V270H640Z" fill="url(#{u}-tile)"/><path d="M716 120V160H756" fill="none" stroke="{ABYSS}" '
+                 f'stroke-opacity="0.45" stroke-width="3"/>'
+                 + ''.join(f'<rect x="660" y="{186 + k * 22}" width="{[70, 52, 62][k]}" height="9" rx="4.5" fill="{ABYSS}" fill-opacity="0.5"/>' for k in range(3)))
+        b.append(f'<path d="M698 290V380" stroke="{MINT}" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>'
+                 f'<path d="M680 366l18 20 18-20" fill="none" stroke="{MINT}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
+        # the click carries the port here, into a browser
+        b.append(f'<path d="M610 500C760 360 900 330 1010 360" fill="none" stroke="{MINT}" stroke-width="6" stroke-linecap="round" '
+                 f'stroke-dasharray="2 16"/><path d="M990 342l24 18-22 20" fill="none" stroke="{MINT}" stroke-width="6" '
+                 f'stroke-linecap="round" stroke-linejoin="round"/>')
+        b.append(window(1010, 280, 470, 440, u, fill='#0E2B33'))
+        b.append(f'<rect x="1130" y="294" width="320" height="34" rx="17" fill="{ABYSS}"/>'
+                 f'<text x="1150" y="318" {mono} font-size="20" fill="{MIST}">localhost:3000</text>')
+        b.append(f'<rect x="1046" y="370" width="398" height="130" rx="18" fill="url(#{u}-tile)"/>'
+                 f'<rect x="1074" y="404" width="200" height="18" rx="9" fill="{ABYSS}" fill-opacity="0.7"/>'
+                 f'<rect x="1074" y="440" width="140" height="12" rx="6" fill="{ABYSS}" fill-opacity="0.45"/>')
+        b.append(''.join(f'<rect x="{1046 + k * 136}" y="530" width="126" height="150" rx="16" fill="{MIST}" fill-opacity="0.1"/>' for k in range(3)))
+        return frame(u, ''.join(b), glow=(800, 480))
+
     return {
         'tide': tide,
         'earport': earport,
@@ -767,5 +799,6 @@ def arts(frame, window, bars):
         'posts/daemon-alive': daemon_alive,
         'posts/gpui-three-apps': gpui_three_apps,
         'posts/target-folder': target_folder,
+        'posts/feels-local': feels_local,
         'posts/default': default_post,
     }

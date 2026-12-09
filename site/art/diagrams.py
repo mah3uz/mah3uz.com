@@ -654,7 +654,62 @@ def diagrams(frame, window, bars):
         b.append(text(110, 890, 'a lone build uses all 32; five builds share them', mono=True, fill=MIST))
         return frame('dg-bs', ''.join(b), glow=(1000, 460))
 
+    # ------------------------------------------------------------ everything-feels-local
+    def gates():
+        b = [title('What may start again by itself')]
+        b.append(node(110, 180, 560, 80, [('a program, at a stop', 'head')], so=0.6))
+        rows = [('a one-off run?', 'claude -p · codex exec', 'yes', 'never saved'),
+                ('a plain process chain?', 'no sudo, timeout, sandbox', 'no', 'not started by itself'),
+                ('which rule covers it?', 'exact words and folder', 'none · ask', ('forgotten, or waits', 'with Resume and Cancel')),
+                ('is the directory yours?', 'not one in a shared /tmp', 'no', 'not started')]
+        ys = [320, 470, 620, 770]
+        for (q, hint, when, out), y in zip(rows, ys):
+            b.append(arrow([(390, y - 60), (390, y)]))
+            b.append(node(110, y, 560, 96, [(q, 'head'), (hint, 'mono')], gap=40))
+            b.append(arrow([(670, y + 48), (920, y + 48)], color=CORAL))
+            b.append(text(795, y + 32, when, weight=700, fill=CORAL, anchor='middle'))
+            lines = [(out, 'head')] if isinstance(out, str) else [(out[0], 'head'), (out[1], 'body')]
+            b.append(node(920, y, 560, 96, lines, stroke=CORAL, so=0.55, gap=38))
+        b.append(arrow([(390, 866), (390, 900)]))
+        b.append(text(420, 930, 'starts again in its pane, its arguments never shell source', fill=MINT, weight=700))
+        return frame('dg-ga', ''.join(b), glow=(600, 520))
+
+    def ports():
+        b = [title("A request, waiting behind a port forward")]
+        x0, top = 520, 260
+        b.append(text(110, top + 52, "on the panes' link", weight=700))
+        b.append(f'<rect x="{x0}" y="{top}" width="850" height="80" rx="14" fill="{CORAL}" fill-opacity="0.85"/>')
+        b.append(text(x0 + 850 + 24, top + 52, '0.45 s', mono=True, weight=700, fill=CORAL))
+        b.append(text(110, top + 212, 'on its own ssh link', weight=700))
+        b.append(f'<rect x="{x0}" y="{top + 160}" width="12" height="80" rx="6" fill="{MINT}"/>')
+        b.append(text(x0 + 36, top + 212, 'under 1 ms', mono=True, weight=700, fill=MINT))
+        b.append(f'<path d="M{x0} {top - 20}V{top + 270}" stroke="{MIST}" stroke-opacity="0.5" stroke-width="2"/>')
+        b.append(text(110, 700, 'test line: 2 MiB a second', mono=True, fill=MIST))
+        b.append(text(110, 760, 'one stuck dev server now closes only itself,', fill=MIST))
+        b.append(text(110, 804, 'never every pane on that machine', fill=MIST))
+        return frame('dg-po', ''.join(b), glow=(800, 420))
+
+    def drop():
+        b = [title('Files dropped on a pane')]
+        b.append(node(110, 200, 380, 120, [('files dropped', 'head'), ('or a pasted picture', 'body')], so=0.6))
+        b.append(arrow([(490, 260), (560, 260), (560, 430), (620, 430)]))
+        b.append(arrow([(560, 260), (620, 260)]))
+        b.append(node(620, 200, 860, 120, [('a pane on this machine', 'head'), ('its own path is typed, nothing is copied', 'body')]))
+        b.append(node(620, 370, 860, 120, [('a pane on another machine', 'head'), ('sent to .insensical-uploads there first', 'body')]))
+        b.append(arrow([(1480, 260), (1530, 260), (1530, 608), (1480, 608)], color=MIST))
+        b.append(arrow([(1050, 490), (1050, 560)], color=MIST))
+        b.append(rect(620, 560, 860, 96, so=0.8))
+        b.append(text(650, 620, '> look at ', mono=True, fill=MIST))
+        b.append(text(840, 620, '.insensical-uploads/shot.png', size=30, mono=True, weight=700, fill=MINT))
+        b.append(text(620, 730, 'nothing runs: you press Enter yourself', weight=700, fill=MINT))
+        b.append(text(110, 820, 'all or nothing: one file that cannot go stops the whole drop', fill=MIST))
+        b.append(text(110, 866, 'a picture is measured from its header before it is decoded', fill=MIST))
+        return frame('dg-dr', ''.join(b), glow=(900, 420))
+
     return {
+        'posts/everything-feels-local/ports': ports,
+        'posts/everything-feels-local/drop': drop,
+        'posts/everything-feels-local/gates': gates,
         'posts/cargo-defaults-ate-483-gb/where-it-went': where_it_went,
         'posts/cargo-defaults-ate-483-gb/before-after': before_after,
         'posts/cargo-defaults-ate-483-gb/binary-anatomy': binary_anatomy,
