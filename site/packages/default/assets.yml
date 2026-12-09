@@ -70,6 +70,18 @@
   title: daemon alive
 - path: art/posts/default.svg
   title: default
+- path: art/posts/everything-feels-local/drop.svg
+  title: drop
+- path: art/posts/everything-feels-local/film.jpg
+  title: film
+- path: art/posts/everything-feels-local/gates.svg
+  title: gates
+- path: art/posts/everything-feels-local/ports-in-one-click.jpg
+  title: ports in one click
+- path: art/posts/everything-feels-local/ports.svg
+  title: ports
+- path: art/posts/feels-local.svg
+  title: feels local
 - path: art/posts/gpui-after-three-apps/budget.svg
   title: budget
 - path: art/posts/gpui-after-three-apps/patches.svg
