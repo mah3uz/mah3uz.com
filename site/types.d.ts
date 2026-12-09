@@ -43,6 +43,7 @@ export interface PhotosPhoto extends RecordBase {
   collection: 'photos'
   title: string | null
   description: string | null
+  alt: string | null
   unsplash_id: string | null
   page_url: string | null
   image: string | null
@@ -165,7 +166,7 @@ export interface ViewProps {
     projects: Pick<(ProjectsProject), 'category' | 'client' | 'role' | 'tagline' | 'kind' | 'logo' | 'monogram' | 'accent' | 'stage' | 'id' | 'type' | 'title' | 'uri' | 'url'>[]
   }
   'photography/index': {
-    photos: Pick<(PhotosPhoto), 'title' | 'description' | 'page_url' | 'image' | 'image_raw' | 'width' | 'height' | 'color' | 'blur_hash' | 'unsplash_id' | 'views' | 'downloads' | 'likes' | 'id' | 'type' | 'uri' | 'url'>[]
+    photos: Pick<(PhotosPhoto), 'title' | 'description' | 'alt' | 'page_url' | 'image' | 'image_raw' | 'width' | 'height' | 'color' | 'blur_hash' | 'unsplash_id' | 'views' | 'downloads' | 'likes' | 'id' | 'type' | 'uri' | 'url'>[]
   }
   'posts/index': {
     posts: Paginated<Pick<(PostsPost), 'excerpt' | 'published_at' | 'featured_image' | 'topics' | 'id' | 'type' | 'title' | 'uri' | 'url'>>

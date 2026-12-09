@@ -10,11 +10,13 @@ import { vReveal } from '../../lib/motion'
 import { useGlobals } from '@nibble'
 import type { PhotoDetailsGlobals } from '@site/types'
 import UnsplashImage from '../../components/UnsplashImage.vue'
-import { compact, detailsFor, exposureSettings, PROFILE } from '../../lib/unsplash'
+import { compact, detailsFor, exposureSettings, photoAlt, photoTitle, PROFILE } from '../../lib/unsplash'
 
 const props = defineProps<ViewProps['photography/index']>()
 
 const details = useGlobals<PhotoDetailsGlobals>('photo_details')
+const titleOf = (photo: (typeof props.photos)[number]) =>
+  photoTitle(photo, detailsFor(details.value.photos, photo.unsplash_id))
 const settings = (id: string | null | undefined) =>
   exposureSettings(detailsFor(details.value.photos, id)).map((setting) => setting.value)
 
@@ -61,15 +63,15 @@ const totals = computed(() => ({
             :height="photo.height"
             :color="photo.color"
             :blur-hash="photo.blur_hash"
-            :alt="photo.title || photo.description || 'A photograph by Mahfuz Shaikh'"
+            :alt="photoAlt(photo)"
             sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 50vw, 100vw"
             img-class="h-auto w-full group-hover:scale-[1.03]"
           />
           <div
             class="absolute inset-x-0 bottom-0 translate-y-2 bg-[linear-gradient(180deg,transparent,rgba(10,26,32,0.9))] p-5 pt-16 text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
           >
-            <p v-if="photo.title" class="font-display line-clamp-2 font-bold first-letter:uppercase">
-              {{ photo.title }}
+            <p v-if="titleOf(photo)" class="font-display line-clamp-2 font-bold first-letter:uppercase">
+              {{ titleOf(photo) }}
             </p>
             <p class="text-mist mt-1 font-mono text-xs">
               {{ compact(photo.views) }} views · {{ compact(photo.downloads) }} downloads

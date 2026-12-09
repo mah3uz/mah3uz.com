@@ -8,7 +8,7 @@ import type { PhotoDetailsGlobals, PhotosPhoto } from '@site/types'
 import Corners from '../../components/Corners.vue'
 import UnsplashImage from '../../components/UnsplashImage.vue'
 import { vReveal } from '../../lib/motion'
-import { compact, detailsFor, exposureSettings, referral } from '../../lib/unsplash'
+import { compact, detailsFor, exposureSettings, photoAlt, photoTitle, referral } from '../../lib/unsplash'
 import { isoDate, useFormatDate } from '../../lib/format'
 import ArrowIcon from '../../components/ArrowIcon.vue'
 
@@ -40,7 +40,8 @@ const frame = computed(() => {
   return { aspectRatio: `${width} / ${height}`, width: `min(100%, calc(82vh * ${width} / ${height}))` }
 })
 
-const alt = computed(() => props.page.title || props.page.description || 'A photograph by Mahfuz Shaikh')
+const alt = computed(() => photoAlt(props.page))
+const title = computed(() => photoTitle(props.page, details.value))
 
 // Lucide-style strokes, one per setting.
 const icons: Record<string, string> = {
@@ -96,7 +97,7 @@ const icons: Record<string, string> = {
       <div class="grid content-start gap-10">
         <header>
           <h1 class="font-display text-3xl font-extrabold tracking-[-0.03em] first-letter:uppercase sm:text-4xl">
-            {{ page.title || 'Untitled' }}
+            {{ title || 'Untitled' }}
           </h1>
           <p v-if="page.description" class="mt-4 max-w-[60ch] text-lg leading-8 text-muted">
             {{ page.description }}

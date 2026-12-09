@@ -4,12 +4,14 @@ tabs:
   main:
     display: Photo
     sections:
-      - instructions: "Imported from unsplash.com/@mah3uz every 12 hours by the Unsplash photos task; changes made here are replaced on the next run."
+      - instructions: "Imported from unsplash.com/@mah3uz every 12 hours by the Unsplash photos task. The title and description are yours and the task leaves them alone; every other field is replaced on its next run."
         fields:
           - handle: title
-            field: { type: text, listable: true, instructions: "The alt text from Unsplash. Not every photo has one; a photo without it is still shown." }
+            field: { type: text, listable: true, instructions: "Shown as the photo's heading. Without one, Unsplash's caption is shown." }
           - handle: description
-            field: { type: textarea }
+            field: { type: textarea, instructions: "What the photo shows, in a sentence. Also its alt text." }
+          - handle: alt
+            field: { type: text, instructions: "Unsplash's own caption, written by its software and sometimes wrong. Used only where the photo has no title or description." }
           - handle: unsplash_id
             field: { type: text, listable: true, width: 50 }
           - handle: page_url

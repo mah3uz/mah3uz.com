@@ -12,8 +12,8 @@ fetch:
     unpublish_missing: true
     map:
       unsplash_id: "{item.id}"
-      title: "{item.alt_description}"
-      description: "{item.description}"
+      # The title and description are written here, so the task leaves them alone and keeps Unsplash's caption apart.
+      alt: "{item.alt_description}"
       page_url: "{item.links.html}"
       image: "{item.urls.regular}"
       image_raw: "{item.urls.raw}"

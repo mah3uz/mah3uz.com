@@ -70,7 +70,9 @@ stops Claude Code editing `vendor/nibble/`.
   Unsplash or stock images anywhere.
 - **Photography** is my own, from unsplash.com/@mah3uz. The `unsplash-photos` scheduled task
   (`site/schema/tasks/unsplash-photos.yml`) imports my 30 most-viewed photos with their statistics into the `photos`
-  collection every 12 hours; nothing is stored locally. Images are hotlinked from `images.unsplash.com` (sized by
+  collection every 12 hours; nothing is stored locally. A photo's `title` and `description` are mine, written in the
+  Control Plane, and the task never maps them; Unsplash's machine caption goes to `alt` and is shown only when a photo
+  has no title. Images are hotlinked from `images.unsplash.com` (sized by
   `lib/unsplash.ts`) and every link back to Unsplash carries the `utm_source=mah3uz&utm_medium=referral` attribution
   Unsplash's API guidelines require. The access key is the secret `unsplash_access_key` (credentials
   `nibble.secrets.unsplash_access_key`, or `NIBBLE_SECRET_UNSPLASH_ACCESS_KEY`) — never in a file in git.

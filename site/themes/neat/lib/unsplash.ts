@@ -102,3 +102,12 @@ export function detailsFor(rows: unknown, id: string | null | undefined): PhotoD
   if (!id || !Array.isArray(rows)) return undefined
   return (rows as PhotoDetails[]).find((row) => row?.unsplash_id === id)
 }
+
+type Captioned = { title?: string | null; description?: string | null; alt?: string | null }
+
+// The title is mine; Unsplash's own caption is written by its software and sometimes wrong, so it comes second.
+export const photoTitle = (photo: Captioned, details?: Pick<PhotoDetails, 'location'>) =>
+  photo.title || photo.alt || details?.location || null
+
+export const photoAlt = (photo: Captioned) =>
+  photo.description || photo.title || photo.alt || 'A photograph by Mahfuz Shaikh'

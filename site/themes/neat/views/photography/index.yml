@@ -5,6 +5,7 @@ photos:
     [
       title,
       description,
+      alt,
       page_url,
       image,
       image_raw,
