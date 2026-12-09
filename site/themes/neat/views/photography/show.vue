@@ -234,9 +234,48 @@ const icons: Record<string, string> = {
               }}</time>
             </dd>
           </div>
-          <a :href="referral(page.page_url)" target="_blank" rel="noopener" class="neat-button mt-2 justify-center"
-            >View on Unsplash ↗</a
+          <a
+            v-if="page.unsplash_id"
+            :href="`/photography/${page.unsplash_id}/download`"
+            rel="nofollow"
+            class="neat-button mt-2 justify-center"
           >
+            <svg
+              class="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" />
+            </svg>
+            Download, free
+          </a>
+          <a
+            :href="referral(page.page_url)"
+            target="_blank"
+            rel="noopener"
+            class="neat-button-ghost group justify-center"
+          >
+            <svg
+              class="size-4 text-accent transition-transform duration-300 group-hover:scale-125"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+              />
+            </svg>
+            Like on Unsplash ↗
+          </a>
         </dl>
         <Link href="/photography" class="neat-button-ghost group justify-center gap-2 text-sm"
           ><ArrowIcon direction="left" class="transition-transform duration-300 group-hover:-translate-x-1" /> Back to

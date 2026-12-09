@@ -4,9 +4,8 @@
 # - site/schema/tasks/unsplash-photo-details.yml runs the handler below, which fills the `photo_details` global with
 #   each photo's camera, exposure, place and tags.
 
-# A photo takes its title, and so its address, from Unsplash's alt text, which Unsplash writes itself for nearly every
-# photo. One without it gets an address from its Unsplash id instead of being skipped. The id is mixed-case and Nibble
-# slugs are lower-case, hence the prefix and parameterize.
+# A photo arrives with no title, which is mine to write, so it gets an address from its Unsplash id. The id is
+# mixed-case and Nibble slugs are lower-case, hence the prefix and parameterize.
 ActiveSupport.on_load(:nibble_entry) do
   before_validation if: -> { collection == "photos" && slug.blank? } do
     id = data.to_h["unsplash_id"].to_s.parameterize
