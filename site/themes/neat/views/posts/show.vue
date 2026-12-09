@@ -15,7 +15,9 @@ const props = defineProps<ViewProps['posts/show'] & { page: PostsPost }>()
 const formatDate = useFormatDate()
 
 const readingTime = computed(() => {
-  const words = (props.page.body ?? '')
+  const words = (props.page.body ?? [])
+    .map((part) => (part.type === 'text' ? String(part.text) : ''))
+    .join(' ')
     .replace(/<[^>]+>/g, ' ')
     .split(/\s+/)
     .filter(Boolean).length

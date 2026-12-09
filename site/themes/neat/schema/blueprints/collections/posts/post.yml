@@ -5,7 +5,35 @@ tabs:
     display: Content
     sections:
       - fields:
-          - import: nibble::post_fields
+          - handle: title
+            field: nibble::post_fields.title
+          - handle: excerpt
+            field: nibble::post_fields.excerpt
+          - handle: body
+            field: nibble::post_fields.body
+            config:
+              sets:
+                embed:
+                  display: Embed
+                  icon: video
+                  fields:
+                    - handle: url
+                      field:
+                        type: text
+                        input_type: url
+                        required: true
+                        instructions: The address of a YouTube or Vimeo video.
+                    - handle: caption
+                      field: { type: text }
+                    - handle: poster
+                      field:
+                        type: assets
+                        max_files: 1
+                        instructions: >-
+                          Shown with a play button until the video is played. A YouTube video without one shows
+                          YouTube's thumbnail.
+                    - handle: length
+                      field: { type: text, instructions: 'How long the video runs, like 1:20.' }
   sidebar:
     display: Sidebar
     sections:

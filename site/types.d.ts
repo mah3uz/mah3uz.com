@@ -64,7 +64,7 @@ export interface PostsPost extends RecordBase {
   collection: 'posts'
   title: string | null
   excerpt: string | null
-  body: string | null
+  body: Array<{ type: 'text'; text: string } | ({ id: string; type: string } & Record<string, unknown>)>
   topics: TermSummary[]
   featured_image: AssetValue | null
   seo: { title: string | null; exact_title: boolean; description: string | null; canonical: string | null; og_image: AssetValue | null; noindex: boolean; nositemap: boolean; schema_type: string | null; json_ld_overrides: Record<string, unknown> | null }

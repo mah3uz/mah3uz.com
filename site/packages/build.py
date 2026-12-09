@@ -14,7 +14,9 @@ Edit those, then:
 
 Once imported, the Control Plane owns the content; this is the seed, and the way to replace everything at once.
 Post bodies use a small Markdown subset: ## and ### headings, paragraphs, - and 1. lists, ``` code, > quotes,
-**bold**, *italic*, `code`, [links](url), and an image on its own line as ![alt](art/path.svg), a library asset.
+**bold**, *italic*, `code`, [links](url), an image on its own line as ![alt](art/path.svg), a library asset, and a
+YouTube or Vimeo video on its own line as !embed[caption](https://youtu.be/ID art/poster.jpg 1:20), the theme's embed
+set, where the poster and the length are optional.
 """
 import re
 from datetime import timezone
@@ -86,6 +88,10 @@ def rich(markdown):
             doc.append({'type': 'heading', 'attrs': {'level': 3}, 'content': inline(block[4:])})
         elif block.startswith('## '):
             doc.append({'type': 'heading', 'attrs': {'level': 2}, 'content': inline(block[3:])})
+        elif embed := re.fullmatch(r'!embed\[(.*?)\]\((https://\S+?)(?: ((?:art|logos)/\S+))?(?: (\d+:\d\d))?\)', block.strip()):
+            doc.append({'type': 'set', 'attrs': {'values': {'type': 'embed', 'url': embed.group(2),
+                                                            'caption': embed.group(1) or None,
+                                                            'poster': embed.group(3), 'length': embed.group(4)}}})
         elif image := re.fullmatch(r'!\[(.*?)\]\((\S+?)\)', block.strip()):
             doc.append({'type': 'image', 'attrs': {'asset': image.group(2), 'alt': image.group(1)}})
         elif block.startswith('> '):

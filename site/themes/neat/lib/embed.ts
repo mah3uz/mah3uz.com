@@ -7,8 +7,12 @@ const YOUTUBE_HOSTS = [
 ]
 const VIMEO_HOSTS = ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com']
 const YOUTUBE_ID = /^[\w-]{6,20}$/
+// Related videos only from the same channel, no annotations, and inline on iPhones.
+const YOUTUBE_PARAMS = 'rel=0&playsinline=1&iv_load_policy=3'
 
-export function embedSrc(url: string): string | null {
+export type Video = { provider: 'YouTube' | 'Vimeo'; src: string; youtubeId: string | null }
+
+export function video(url: string): Video | null {
   let parsed: URL
   try {
     parsed = new URL(url)
@@ -20,23 +24,26 @@ export function embedSrc(url: string): string | null {
   const host = parsed.hostname
   const parts = parsed.pathname.split('/').filter(Boolean)
 
-  if (host === 'youtu.be') {
-    return parts[0] && YOUTUBE_ID.test(parts[0]) ? `https://www.youtube-nocookie.com/embed/${parts[0]}` : null
-  }
-  if (YOUTUBE_HOSTS.includes(host)) {
-    const id =
+  let id: string | null | undefined = null
+  if (host === 'youtu.be') id = parts[0]
+  else if (YOUTUBE_HOSTS.includes(host)) {
+    id =
       parts[0] === 'watch'
         ? parsed.searchParams.get('v')
         : ['embed', 'shorts', 'live'].includes(parts[0] ?? '')
           ? parts[1]
           : null
-    return id && YOUTUBE_ID.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null
-  }
-  if (VIMEO_HOSTS.includes(host)) {
-    const id = parts.find((part) => /^\d+$/.test(part))
-    return id ? `https://player.vimeo.com/video/${id}?dnt=1` : null
-  }
-  return null
+  } else if (VIMEO_HOSTS.includes(host)) {
+    const vimeo = parts.find((part) => /^\d+$/.test(part))
+    return vimeo ? { provider: 'Vimeo', src: `https://player.vimeo.com/video/${vimeo}?dnt=1`, youtubeId: null } : null
+  } else return null
+
+  if (!id || !YOUTUBE_ID.test(id)) return null
+  return { provider: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${id}?${YOUTUBE_PARAMS}`, youtubeId: id }
+}
+
+export function youtubeThumbnail(id: string) {
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 }
 
 export function isLinkable(url: string) {
